@@ -46,7 +46,7 @@ The Sentiment page needs the review texts to be scored once per dataset (about a
 
 ## Architecture
 
-Next.js renders the UI using TypeScript and Tailwind CSS. Recharts is installed for interactive charts. Next.js calls the FastAPI backend from the server. The backend uses Pandas to clean and join the local CSVs (duplicate reviews removed, reviews joined to the catalogue on `product_id`) and returns aggregate metrics. The first request builds a Parquet cache in `backend/.cache/` (gitignored), so later starts take a few seconds instead of about half a minute. Text sentiment is computed locally with a lexicon-based model (VADER, adapted to skincare); no external AI service is called. The CSV files are the source of truth.
+Next.js renders the UI using TypeScript and Tailwind CSS. Recharts draws the interactive charts. Next.js calls the FastAPI backend from the server. The backend uses Pandas to clean and join the local CSVs (duplicate reviews removed, reviews joined to the catalogue on `product_id`) and returns aggregate metrics. The first request builds a Parquet cache in `backend/.cache/` (gitignored), so later starts take a few seconds instead of about half a minute. Text sentiment is computed locally with a lexicon-based model (VADER, adapted to skincare); no external AI service is called. The CSV files are the source of truth.
 
 Read the [dataset audit](docs/DATASET.md) for the schema, join key, quality findings, and the metrics the data supports. See the [collaboration guide](docs/COLLABORATING.md) for the branch, review, and security workflow.
 
