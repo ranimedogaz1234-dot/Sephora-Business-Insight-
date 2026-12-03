@@ -14,6 +14,38 @@ Sephora Business Insight is a business intelligence dashboard for exploring Seph
 
 Every figure comes from the dataset through the API; nothing is hard-coded. Each chart has hover tooltips and a hidden data table for screen readers, and the layout adapts from phones to wide screens.
 
+## Screenshots
+
+These are full-page captures of the running application with the Sephora dataset loaded. The images are stored in [`docs/screenshots/`](docs/screenshots/). Select an image to open it at full size.
+
+### Desktop
+
+| Dashboard (`/`) | Sentiment (`/sentiment`) |
+| --- | --- |
+| <a href="docs/screenshots/executive-dashboard.png"><img src="docs/screenshots/executive-dashboard.png" alt="Dashboard with KPI cards, key observations, category performance, rating distribution and review activity over time" width="400"></a> | <a href="docs/screenshots/sentiment-analysis.png"><img src="docs/screenshots/sentiment-analysis.png" alt="Sentiment page with review sentiment shares, sentiment by topic, distinctive words and example reviews" width="400"></a> |
+
+| Products (`/products`) | Product details |
+| --- | --- |
+| <a href="docs/screenshots/products.png"><img src="docs/screenshots/products.png" alt="Products page with search, category filter, sort order and the paginated catalogue" width="400"></a> | <a href="docs/screenshots/product-details.png"><img src="docs/screenshots/product-details.png" alt="Details page for a single product" width="400"></a> |
+
+| Brands (`/brands`) | Brand details |
+| --- | --- |
+| <a href="docs/screenshots/brands.png"><img src="docs/screenshots/brands.png" alt="Brands page" width="400"></a> | <a href="docs/screenshots/brand-details.png"><img src="docs/screenshots/brand-details.png" alt="Details page for a single brand" width="400"></a> |
+
+| Categories (`/categories`) | Pricing (`/pricing`) |
+| --- | --- |
+| <a href="docs/screenshots/categories.png"><img src="docs/screenshots/categories.png" alt="Categories page" width="400"></a> | <a href="docs/screenshots/pricing.png"><img src="docs/screenshots/pricing.png" alt="Pricing page" width="400"></a> |
+
+| Reviews (`/reviews`) | Customer insights (`/customers`) |
+| --- | --- |
+| <a href="docs/screenshots/reviews.png"><img src="docs/screenshots/reviews.png" alt="Reviews page with review KPIs, star-rating donut, review trend and customer review cards" width="400"></a> | <a href="docs/screenshots/customer-insights.png"><img src="docs/screenshots/customer-insights.png" alt="Customer insights page" width="400"></a> |
+
+### Mobile
+
+| Dashboard | Navigation | Products | Product details | Sentiment |
+| --- | --- | --- | --- | --- |
+| <img src="docs/screenshots/mobile-dashboard.png" alt="Dashboard on a phone" width="150"> | <img src="docs/screenshots/mobile-navigation.png" alt="Navigation menu open on a phone" width="150"> | <img src="docs/screenshots/mobile-products.png" alt="Products page on a phone" width="150"> | <img src="docs/screenshots/mobile-product-details.png" alt="Product details on a phone" width="150"> | <img src="docs/screenshots/mobile-sentiment.png" alt="Sentiment page on a phone" width="150"> |
+
 ## Run locally
 
 Use Python 3.12 or later (CI uses 3.12), Node.js 22 or later, and Git. Run these commands from the repository root in PowerShell.
