@@ -73,7 +73,7 @@ All endpoints are read-only `GET` requests on the loopback backend. Invalid para
 | `/api/sentiment/topics` | Sentiment per topic (keyword groups) and distinctive words and phrases |
 | `/api/sentiment/methodology` | Model, adaptations and validation metrics (accuracy, macro F1, Cohen's kappa, confusion matrix) |
 
-Interactive documentation is at http://127.0.0.1:8011/docs (disabled when `SEPHORA_ENV=production`).
+Interactive documentation is at [http://127.0.0.1:8011/docs](http://127.0.0.1:8011/docs) (disabled when `SEPHORA_ENV=production`).
 
 ## Tests
 
