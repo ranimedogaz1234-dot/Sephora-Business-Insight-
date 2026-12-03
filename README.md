@@ -1,6 +1,6 @@
 # Sephora Business Insight
 
-Sephora Business Insight is a business intelligence dashboard for exploring Sephora’s catalog and customer reviews, built as a university project.
+Sephora Business Insight is a business intelligence dashboard for exploring Sephora’s catalogue and customer reviews, built as a university project.
 
 ## Pages
 
