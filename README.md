@@ -126,4 +126,4 @@ npm test
 npm run typecheck
 ```
 
-GitHub Actions runs the repository scan, dependency audits, the backend and frontend tests, frontend linting (ESLint with the Next.js rules), the type check and the production build on every push and pull request.
+GitHub Actions runs the repository scan, dependency audits, the backend and frontend tests, frontend linting (ESLint with the Next.js rules), the type check and the production build on every pull request and every push to `main`. The dependency audits run in their own job, so a new advisory does not hide the results of the code checks.
