@@ -14,7 +14,7 @@ pandas==3.1.2
 pyarrow==26.0.1
 pydantic-core==2.50.5
 pydantic==2.14.4
-python-dateutil==3.0.0
+python-dateutil==4.0.0
 python-dotenv==1.2.4
 requests==2.34.2
 six==1.17.0
