@@ -18,7 +18,7 @@ If you find a security or privacy problem, please do not open a public issue. Co
 
 - private files (datasets, caches, `.env` files, keys);
 - common credential formats (GitHub, cloud and AI provider tokens, private keys, credentials in URLs, literal secret assignments);
-- personal email addresses and local user paths (paths inside a Windows, macOS or Linux user folder) in file contents and commit messages;
+- personal email addresses and local user paths (paths inside a Windows, macOS or Linux user folder) in file contents and commit messages. The only exception is the exact sign-off line that Dependabot adds to its commit messages;
 - in the hooks only, new commits made with a personal email address. Use your GitHub noreply address instead (GitHub → Settings → Emails).
 
 CI also audits the Python runtime and development dependencies with `pip-audit` and the frontend with `npm audit`. On GitHub, secret scanning, push protection and Dependabot alerts are switched on.

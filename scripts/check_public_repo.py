@@ -32,6 +32,9 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-
 # Addresses that identify no one: GitHub's private commit addresses and reserved example domains.
 PUBLIC_EMAIL_DOMAINS = ("users.noreply.github.com", "example.com", "example.org", "example.net")
 PUBLIC_EMAILS = {"noreply@github.com"}
+# GitHub ends every Dependabot commit message with this line. Only the exact line is accepted, and only
+# in commit messages; the address stays blocked everywhere else, which is why it is split here.
+DEPENDABOT_SIGN_OFF = b"Signed-off-by: dependabot[bot] <support" + b"@github.com>"
 ASSIGNMENT = re.compile(
     r"""(?im)^[ \t]*(?:export[ \t]+)?["']?([A-Z0-9_.-]*(?:API_KEY|ACCESS_KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL)[A-Z0-9_.-]*)["']?[ \t]*[:=][ \t]*(.*)$"""
 )
@@ -105,6 +108,11 @@ def findings(blob: bytes):
         break
 
 
+def commit_message_findings(message: bytes):
+    """Scan a commit message, leaving out only Dependabot's own sign-off line."""
+    return findings(b"\n".join(line for line in message.splitlines() if line != DEPENDABOT_SIGN_OFF))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--pre-commit", action="store_true")
@@ -137,7 +145,7 @@ def main() -> int:
     commits = git("rev-list", "--all", *tips).decode().splitlines()
     for commit in commits:
         paths_and_blobs.update(entries(git("ls-tree", "-r", "-z", commit), 2))
-        for label in findings(git("show", "-s", "--format=%B", commit)):
+        for label in commit_message_findings(git("show", "-s", "--format=%B", commit)):
             print(f"Blocked {label} in commit message: {commit[:12]}", file=sys.stderr)
             failed = True
 
